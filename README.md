@@ -1,6 +1,6 @@
 # Odie's Room
 
-A small 3D room in Tokyo, right beside the train tracks. It holds my work: IT, projects, design, HR and video.
+**One Odie. Five departments.** A small 3D room in Tokyo, right beside the train tracks. Knock, come in and touch everything: the books are my work in IT, projects, design, hiring and video.
 
 **Visit: https://demonfirx.github.io/odies-room/**
 
