@@ -1,0 +1,6 @@
+node_modules/
+dist/
+*.log
+alat/foto/
+alat/karya.mjs
+video/keluaran/

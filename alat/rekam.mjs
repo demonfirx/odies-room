@@ -1,0 +1,6 @@
+// Rekam kanvas sebuah halaman 12 detik. node alat/rekam.mjs URL keluaran.webm
+import { chromium } from 'playwright-core'
+import { writeFileSync } from 'node:fs'
+const [url, out] = process.argv.slice(2), b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio'] }), p = await b.newPage({ viewport: { width: 960, height: 540 } })
+await p.goto(url); await p.waitForTimeout(9000); console.log(await p.evaluate(() => [...document.querySelectorAll('canvas')].map(c => c.width + 'x' + c.height).join()))
+const s = await p.evaluate(async () => { const c = [...document.querySelectorAll('canvas')].sort((a, b) => b.width * b.height - a.width * a.height)[0], r = new MediaRecorder(c.captureStream(24), { mimeType: 'video/webm;codecs=vp9', videoBitsPerSecond: 6e6 }), k = []; r.ondataavailable = e => k.push(e.data); r.start(500); await new Promise(q => setTimeout(q, 12200)); await new Promise(q => { r.onstop = q; r.stop() }); return new Promise(q => { const f = new FileReader(); f.onload = () => q(f.result.split(',')[1]); f.readAsDataURL(new Blob(k)) }) }); writeFileSync(out, Buffer.from(s, 'base64')); await b.close()

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Odie's Room</title>
+<meta name="description" content="Kamar 3D Dewa Bagus Odie Ocxivian. IT, proyek, desain, HR, dan video di satu ruangan kecil di samping rel.">
+<meta name="theme-color" content="#071110">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23160504'/%3E%3Ctext x='16' y='23' font-family='monospace' font-weight='700' font-size='19' text-anchor='middle' fill='%23ff9a55'%3E07%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="c" tabindex="0" aria-label="Kamar 3D. Geser untuk melihat, W A S D untuk berjalan, ketuk benda untuk memakainya."></canvas>
+<div id="load"><div class="plate"><b>ODIE'S ROOM</b><span>神田 / TOKYO</span></div><div class="bar"><i></i></div><p>Menyalakan lampu…</p><a href="./cv/">Buka CV saja</a></div>
+<div id="intro" hidden><h1>Odie's Room</h1><p>Dewa Bagus Odie Ocxivian</p><div><button data-do="ketuk" class="main">Ketuk pintu</button><button data-do="langsung">Langsung masuk</button></div></div>
+<div id="tip" hidden></div>
+<button id="jurnal" hidden aria-expanded="false">Jurnal <b>0/5</b></button>
+<div id="jurnal-isi" class="panel" hidden></div>
+<div id="info" class="panel" hidden></div>
+<div id="hud" hidden></div>
+<nav id="nav" aria-label="Pindah tempat" hidden><button data-v="pintu">Pintu</button><button data-v="meja">Meja</button><button data-v="kasur">Kasur</button><button data-t="suara" aria-pressed="false">Suara</button><button data-t="grafis">Grafis</button><button data-t="foto">Foto 8K</button></nav>
+<div id="daftar" aria-label="Daftar benda" role="group"></div>
+<div id="pc" hidden></div>
+<input id="ketik" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Perintah laptop" tabindex="-1">
+<div id="kata" aria-live="polite" class="sr"></div>
+<noscript><p style="padding:2rem;color:#eee">Kamar 3D memerlukan JavaScript. <a href="./cv/">Buka CV</a></p></noscript>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

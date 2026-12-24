@@ -1,0 +1,7 @@
+// Pastikan suara benar-benar keluar: hujan, radio, kereta
+import { chromium } from 'playwright-core'
+const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=no-user-gesture-required'] }), p = await b.newPage()
+await p.addInitScript(() => { const c = AudioNode.prototype.connect; AudioNode.prototype.connect = function (d, ...r) { if (d instanceof AudioDestinationNode) { const a = this.context.createAnalyser(); a.fftSize = 32768; c.call(this, a); window.__an = a } return c.call(this, d, ...r) } })
+await p.goto((process.env.URL || 'http://127.0.0.1:5708/') + '?v=pintu'); await p.waitForFunction(() => window.__room && document.querySelector('#load').classList.contains('off')); await p.click('[data-t=suara]')
+const rms = () => p.evaluate(() => { const f = new Float32Array(32768); __an.getFloatTimeDomainData(f); return [Math.sqrt(f.reduce((a, x) => a + x * x, 0) / f.length).toFixed(4), Math.max(...f.map(Math.abs)).toFixed(3)].join(' puncak ') })
+await p.evaluate(() => __room.train(-20)); await p.waitForTimeout(6000); console.log('hujan dan radio', await rms()); await p.evaluate(() => __room.Sound.radio()); await p.waitForTimeout(3000); console.log('hujan saja', await rms()); await p.evaluate(() => __room.train(4)); await p.waitForTimeout(1500); console.log('kereta', await rms()); await p.evaluate(() => __room.Sound.toggle(false)); await p.waitForTimeout(2500); console.log('mati', await rms()); await b.close()
