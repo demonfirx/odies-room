@@ -62,6 +62,8 @@ const rt = new THREE.WebGLRenderTarget(16, 16, { type: THREE.HalfFloatType }), g
 const comp = new EffectComposer(renderer, new THREE.WebGLRenderTarget(16, 16, { type: THREE.HalfFloatType, samples: 2 }))
 const ao = new GTAOPass(scene, cam, 16, 16); ao.updateGtaoMaterial({ radius: .22, distanceExponent: 1.6, thickness: .8, scale: 1.15, samples: 12 }); ao.blendIntensity = .9
 const bloom = new UnrealBloomPass(new THREE.Vector2(16, 16), .36, .62, .92)
+// one broken pixel must not spread through the bloom and blacken the whole frame
+{ const m = bloom.materialHighPassFilter; m.fragmentShader = m.fragmentShader.replace(/vec4 texel = .*;/, '$& texel = min(max(texel, vec4(0.)), vec4(64.));') }
 { const f = bloom.setSize.bind(bloom); bloom.setSize = (w, h) => f(w * .62, h * .62) }
 const blurS = d => new ShaderPass({ uniforms: { tDiffuse: { value: null }, s: { value: new THREE.Vector2() }, k: { value: 0 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}', fragmentShader: `varying vec2 u;uniform sampler2D tDiffuse;uniform vec2 s;uniform float k;void main(){vec4 c=vec4(0.);float w=0.;for(int i=-8;i<=8;i++){float g=exp(-float(i*i)/26.);c+=min(texture2D(tDiffuse,u+vec2(${d})*float(i)*s*k),vec4(9.))*g;w+=g;}gl_FragColor=c/w*(1.-.32*min(k,1.));}` })
 const bh = blurS('1.,0.'), bv = blurS('0.,1.'), hp = new RenderPass(hand, cam); hp.clear = false; hp.clearDepth = true

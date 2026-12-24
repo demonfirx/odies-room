@@ -121,8 +121,8 @@ export function buildRoom(M, st, dy, act) {
   tube(st, M.pipeBlack, [[-X + .06, 2.16, -1.76], [-X + .06, 1.4, -1.76], [-X + .06, .1, -1.76]], .042, { seg: 26 }); for (const y of [.95, 1.5, 1.98]) cyl(st, M.brass, .046, .024, -X + .06, y, -1.76, { seg: 30 }); tube(st, M.pipeBlack, [[-X + .045, 2.16, -1.89], [-X + .045, 1.2, -1.89]], .024, { seg: 20 })
 
   // ---- door
-  for (const x of [-.735, .735]) box(st, M.dark, .07, 2.16, .2, x, 1.08, .05, { r: .01 })
-  box(st, M.dark, 1.54, .09, .2, 0, 2.145, .05, { r: .01 })
+  for (const x of [-.735, .735]) box(st, M.dark, .082, 2.16, .2, x, 1.08, .05, { r: .01 })
+  box(st, M.dark, 1.54, .102, .2, 0, 2.145, .05, { r: .01 })
   const mkLeaf = (x, z) => {
     const g = group(dy, x, 1.045, z); box(g, M.red, .72, 2.07, .035, 0, 0, 0, { r: .006 })
     for (const s of [1, -1]) { box(g, M.dark, .7, .03, .006, 0, -.98, s * .019, { r: 0 }); box(g, M.steel, .055, .2, .01, -s * 0 - .27, .0, s * .019, { r: .004 }); box(g, M.black, .032, .165, .012, -.27, 0, s * .0205, { r: .004 }) }

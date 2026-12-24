@@ -1,160 +1,160 @@
 1
-00:00:01,600 --> 00:00:03,410
-Ini situs baru saya.
+00:00:01,600 --> 00:00:03,632
+This is my new site.
 
 2
-00:00:03,410 --> 00:00:06,488
-Dan ini kamar kecil saya di Tokyo.
+00:00:03,632 --> 00:00:07,289
+And this is my little room in Tokyo.
 
 3
-00:00:07,589 --> 00:00:11,993
-Gayanya retro, letaknya persis di samping rel kereta.
+00:00:08,390 --> 00:00:13,499
+It is retro, and it sits right beside the train tracks.
 
 4
-00:00:11,993 --> 00:00:15,567
-Anda bisa masuk, lalu berjalan di dalamnya.
+00:00:13,499 --> 00:00:16,472
+You can step in and walk around.
 
 5
-00:00:16,467 --> 00:00:18,728
-Lihat buku di rak itu?
+00:00:17,372 --> 00:00:20,587
+See those books on the shelf?
 
 6
-00:00:18,728 --> 00:00:20,990
-Isinya pekerjaan saya.
+00:00:20,587 --> 00:00:22,583
+They hold my work.
 
 7
-00:00:20,990 --> 00:00:24,486
-IT, proyek, desain, HR, dan video.
+00:00:22,583 --> 00:00:26,575
+IT, projects, design, HR, and video.
 
 8
-00:00:24,986 --> 00:00:27,871
-Ambil satu, lalu buka halamannya.
+00:00:27,175 --> 00:00:30,212
+Take one down, and turn the page.
 
 9
-00:00:30,271 --> 00:00:34,469
-Di layar ini, Anda bisa menonton video buatan saya.
+00:00:33,012 --> 00:00:37,291
+On this screen, you can watch the videos I made.
 
 10
-00:00:36,069 --> 00:00:39,942
-Di laptop, ada proyek yang pernah saya kerjakan.
+00:00:38,891 --> 00:00:42,717
+The laptop holds projects I have worked on.
 
 11
-00:00:41,142 --> 00:00:44,707
-Ada juga lima kartu petunjuk yang tersembunyi.
+00:00:44,317 --> 00:00:47,168
+There are also five hidden cards.
 
 12
-00:00:44,707 --> 00:00:48,272
-Kumpulkan semuanya untuk menemukan kata sandi.
+00:00:47,168 --> 00:00:50,797
+Collect them all to work out the password.
 
 13
-00:00:48,872 --> 00:00:52,710
-Setelah itu, ada kejutan kecil untuk Anda.
+00:00:51,797 --> 00:00:55,705
+After that, there is a small surprise for you.
 
 14
-00:00:53,710 --> 00:00:55,776
-Situsnya sudah online.
+00:00:57,305 --> 00:00:59,534
+The site is online now.
 
 15
-00:00:55,776 --> 00:00:57,937
-Alamatnya ada di layar.
+00:00:59,534 --> 00:01:02,345
+The address is on the screen.
 
 16
-00:00:59,537 --> 00:01:03,432
-Idenya dari Room 07, kamar 3D buatan Meng To.
+00:01:04,144 --> 00:01:09,275
+The idea comes from Room 07, a 3D room by Meng To.
 
 17
-00:01:03,432 --> 00:01:07,329
-Yang ini saya isi dengan cerita saya sendiri.
+00:01:09,275 --> 00:01:12,970
+I filled this one with my own story.
 
 18
-00:01:08,329 --> 00:01:10,438
-Lihat papan di atas kasur.
+00:01:14,170 --> 00:01:16,847
+Look at the sign above the bed.
 
 19
-00:01:10,438 --> 00:01:15,389
-Papan itu menampilkan suhu dan kualitas udara Tokyo saat ini.
+00:01:16,847 --> 00:01:22,031
+It shows the temperature and air quality in Tokyo right now.
 
 20
-00:01:16,989 --> 00:01:19,947
-Datanya diambil langsung dari internet.
+00:01:24,031 --> 00:01:27,517
+The data comes straight from the internet.
 
 21
-00:01:19,947 --> 00:01:22,830
-Angka yang sama juga muncul di laptop.
+00:01:27,517 --> 00:01:30,755
+The same numbers show up on the laptop.
 
 22
-00:01:23,830 --> 00:01:29,038
-Kalau datanya sudah terlalu lama, papan kembali ke tulisan semula.
+00:01:31,955 --> 00:01:37,808
+If the data gets too old, the sign goes back to its first words.
 
 23
-00:01:29,038 --> 00:01:31,169
-Jadi angkanya tidak menipu.
+00:01:37,808 --> 00:01:40,826
+So the numbers never mislead you.
 
 24
-00:01:31,969 --> 00:01:34,857
-Di osiloskop, ada enam video.
+00:01:41,826 --> 00:01:45,246
+The oscilloscope has six videos.
 
 25
-00:01:34,857 --> 00:01:37,149
-Pilih satu, lalu putar.
+00:01:45,246 --> 00:01:47,598
+Pick one, and play it.
 
 26
-00:01:39,349 --> 00:01:44,068
-Gambar kain, dinding, dan logamnya dibuat dengan ChatGPT.
+00:01:50,398 --> 00:01:56,600
+The fabric, the walls, and the metal are images made with ChatGPT.
 
 27
-00:01:44,068 --> 00:01:46,966
-Bentuk bendanya dibuat dengan kode.
+00:01:56,600 --> 00:01:59,420
+The shapes are made with code.
 
 28
-00:01:47,966 --> 00:01:51,438
-Lagu di radio juga dibuat untuk kamar ini.
+00:02:00,820 --> 00:02:05,305
+The songs on the radio were made for this room too.
 
 29
-00:01:51,438 --> 00:01:54,910
-Putar kenopnya untuk mencari stasiun lain.
+00:02:05,305 --> 00:02:08,646
+Turn the knob to find another station.
 
 30
-00:01:57,511 --> 00:02:00,037
-Sekarang, perhatikan kopinya.
+00:02:11,647 --> 00:02:14,045
+Now, watch the coffee.
 
 31
-00:02:07,037 --> 00:02:10,213
-Semua ini dimulai dari satu perintah.
+00:02:21,045 --> 00:02:24,302
+All of this started with one prompt.
 
 32
-00:02:14,413 --> 00:02:19,295
-Kalau warnanya dilepas, kamar ini hanya kumpulan bentuk polos.
+00:02:28,702 --> 00:02:33,553
+Take away the colors, and the room is just plain shapes.
 
 33
-00:02:19,295 --> 00:02:21,264
-Ukurannya harus pas dulu.
+00:02:33,553 --> 00:02:36,413
+The sizes have to be right first.
 
 34
-00:02:22,664 --> 00:02:26,180
-Setelah itu, diperbaiki sedikit demi sedikit.
+00:02:38,013 --> 00:02:41,208
+From there, it got better bit by bit.
 
 35
-00:02:26,180 --> 00:02:29,306
-Ini sembilan versi dari sudut yang sama.
+00:02:41,208 --> 00:02:44,922
+Here are nine versions from the same angle.
 
 36
-00:02:30,506 --> 00:02:33,160
-Perhatikan jendela dan cahayanya.
+00:02:46,522 --> 00:02:49,118
+Watch the window, and the light.
 
 37
-00:02:36,560 --> 00:02:38,516
-Sekarang, coba berbalik.
+00:02:52,918 --> 00:02:54,684
+Now, turn around.
 
 38
-00:02:38,516 --> 00:02:40,962
-Apa yang ada di belakang Anda?
+00:02:54,684 --> 00:02:56,658
+What is behind you?
 
 39
-00:02:43,162 --> 00:02:47,588
-Di bagian berikutnya, saya tunjukkan cara kamar ini dibuat.
+00:02:59,058 --> 00:03:04,062
+In the next part, I will show how this room was made.
 
 40
-00:02:47,588 --> 00:02:49,839
-Selamat datang di Odie's Room.
+00:03:04,062 --> 00:03:06,234
+Welcome to Odie's Room.
 

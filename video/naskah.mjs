@@ -9,7 +9,7 @@ export const NASKAH = [
   { id: 'kartu', teks: 'There are also five hidden cards. Collect them all to work out the password.', jeda: 1.0 },
   { id: 'kejutan', teks: 'After that, there is a small surprise for you.', jeda: 1.6 },
   { id: 'alamat', teks: 'The site is online now. The address is on the screen.', jeda: 1.8 },
-  { id: 'kredit', teks: 'The idea comes from Room 07, a 3D room by Meng To. I filled this one with my own story.', ucap: 'The idea comes from Room oh seven, a three D room by Meng Toe. I filled this one with my own story.', jeda: 1.2 },
+  { id: 'kredit', teks: 'The idea comes from Room 07, a 3D room by Meng To. I filled this one with my own story.', ucap: 'The idea comes from Room oh seven, a three D room by Mung Toe. I filled this one with my own story.', jeda: 1.2 },
 
   { id: 'papan', teks: 'Look at the sign above the bed. It shows the temperature and air quality in Tokyo right now.', jeda: 2.0 },
   { id: 'data', teks: 'The data comes straight from the internet. The same numbers show up on the laptop.', jeda: 1.2 },
