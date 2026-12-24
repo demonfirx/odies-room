@@ -1,3 +1,4 @@
 import { CARTS, CV } from './data.js'
-const li = (a, b, u) => { const l = document.createElement('li'), h = document.createElement('h3'); if (u) { const x = document.createElement('a'); x.href = u; x.textContent = a; h.append(x) } else h.textContent = a; const p = document.createElement('p'); p.className = 's'; p.style.margin = 0; p.textContent = b; l.append(h, p); return l }
-document.getElementById('p').append(...CARTS.filter(c => c.url).map(c => li(c.title, c.text, c.url))); document.getElementById('s').append(...CV.certs.map(c => li(c[0], c[1] + ', ' + c[2])))
+const el = (t, o, ...c) => { const e = Object.assign(document.createElement(t), o); e.append(...c); return e }, ART = { pixel: 'retro' }
+document.getElementById('p').append(...CARTS.filter(c => c.url).map(c => el('li', {}, el('a', { href: c.url }, el('img', { src: `${import.meta.env.BASE_URL === './' ? '../' : '/'}bahan/kecil-${ART[c.art] ?? c.art}.webp`, alt: '', width: 460, height: 578 }), el('h3', { textContent: c.title }), el('p', { textContent: c.text })))))
+document.getElementById('s').append(...CV.certs.map(([name, by, year]) => el('li', {}, el('h3', { textContent: name }), el('p', { textContent: `${by}, ${year}` }))))
