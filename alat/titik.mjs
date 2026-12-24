@@ -1,4 +1,4 @@
-// Benda apa yang ada di titik layar. node alat/titik.mjs meja 690 70
+// Which object is at a point on screen. node alat/titik.mjs meja 690 70
 import { chromium } from 'playwright-core'
 const [v, x, y] = process.argv.slice(2), b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--mute-audio'] }), p = await b.newPage({ viewport: { width: 1280, height: 720 } })
 await p.goto('http://127.0.0.1:5707/?diam&v=' + v); await p.waitForFunction(() => window.__room?.tm.length > 6, null, { timeout: 40000 })

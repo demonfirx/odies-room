@@ -1,0 +1,160 @@
+1
+00:00:01,600 --> 00:00:03,410
+Ini situs baru saya.
+
+2
+00:00:03,410 --> 00:00:06,488
+Dan ini kamar kecil saya di Tokyo.
+
+3
+00:00:07,589 --> 00:00:11,993
+Gayanya retro, letaknya persis di samping rel kereta.
+
+4
+00:00:11,993 --> 00:00:15,567
+Anda bisa masuk, lalu berjalan di dalamnya.
+
+5
+00:00:16,467 --> 00:00:18,728
+Lihat buku di rak itu?
+
+6
+00:00:18,728 --> 00:00:20,990
+Isinya pekerjaan saya.
+
+7
+00:00:20,990 --> 00:00:24,486
+IT, proyek, desain, HR, dan video.
+
+8
+00:00:24,986 --> 00:00:27,871
+Ambil satu, lalu buka halamannya.
+
+9
+00:00:30,271 --> 00:00:34,469
+Di layar ini, Anda bisa menonton video buatan saya.
+
+10
+00:00:36,069 --> 00:00:39,942
+Di laptop, ada proyek yang pernah saya kerjakan.
+
+11
+00:00:41,142 --> 00:00:44,707
+Ada juga lima kartu petunjuk yang tersembunyi.
+
+12
+00:00:44,707 --> 00:00:48,272
+Kumpulkan semuanya untuk menemukan kata sandi.
+
+13
+00:00:48,872 --> 00:00:52,710
+Setelah itu, ada kejutan kecil untuk Anda.
+
+14
+00:00:53,710 --> 00:00:55,776
+Situsnya sudah online.
+
+15
+00:00:55,776 --> 00:00:57,937
+Alamatnya ada di layar.
+
+16
+00:00:59,537 --> 00:01:03,432
+Idenya dari Room 07, kamar 3D buatan Meng To.
+
+17
+00:01:03,432 --> 00:01:07,329
+Yang ini saya isi dengan cerita saya sendiri.
+
+18
+00:01:08,329 --> 00:01:10,438
+Lihat papan di atas kasur.
+
+19
+00:01:10,438 --> 00:01:15,389
+Papan itu menampilkan suhu dan kualitas udara Tokyo saat ini.
+
+20
+00:01:16,989 --> 00:01:19,947
+Datanya diambil langsung dari internet.
+
+21
+00:01:19,947 --> 00:01:22,830
+Angka yang sama juga muncul di laptop.
+
+22
+00:01:23,830 --> 00:01:29,038
+Kalau datanya sudah terlalu lama, papan kembali ke tulisan semula.
+
+23
+00:01:29,038 --> 00:01:31,169
+Jadi angkanya tidak menipu.
+
+24
+00:01:31,969 --> 00:01:34,857
+Di osiloskop, ada enam video.
+
+25
+00:01:34,857 --> 00:01:37,149
+Pilih satu, lalu putar.
+
+26
+00:01:39,349 --> 00:01:44,068
+Gambar kain, dinding, dan logamnya dibuat dengan ChatGPT.
+
+27
+00:01:44,068 --> 00:01:46,966
+Bentuk bendanya dibuat dengan kode.
+
+28
+00:01:47,966 --> 00:01:51,438
+Lagu di radio juga dibuat untuk kamar ini.
+
+29
+00:01:51,438 --> 00:01:54,910
+Putar kenopnya untuk mencari stasiun lain.
+
+30
+00:01:57,511 --> 00:02:00,037
+Sekarang, perhatikan kopinya.
+
+31
+00:02:07,037 --> 00:02:10,213
+Semua ini dimulai dari satu perintah.
+
+32
+00:02:14,413 --> 00:02:19,295
+Kalau warnanya dilepas, kamar ini hanya kumpulan bentuk polos.
+
+33
+00:02:19,295 --> 00:02:21,264
+Ukurannya harus pas dulu.
+
+34
+00:02:22,664 --> 00:02:26,180
+Setelah itu, diperbaiki sedikit demi sedikit.
+
+35
+00:02:26,180 --> 00:02:29,306
+Ini sembilan versi dari sudut yang sama.
+
+36
+00:02:30,506 --> 00:02:33,160
+Perhatikan jendela dan cahayanya.
+
+37
+00:02:36,560 --> 00:02:38,516
+Sekarang, coba berbalik.
+
+38
+00:02:38,516 --> 00:02:40,962
+Apa yang ada di belakang Anda?
+
+39
+00:02:43,162 --> 00:02:47,588
+Di bagian berikutnya, saya tunjukkan cara kamar ini dibuat.
+
+40
+00:02:47,588 --> 00:02:49,839
+Selamat datang di Odie's Room.
+

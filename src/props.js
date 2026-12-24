@@ -1,4 +1,4 @@
-// Benda di meja, rak, dan lemari.
+// Things on the desk, shelf and cabinets.
 import * as THREE from 'three'
 import { box, add, cyl, plane, tube, group, surface, compact } from './geo.js'
 import { canvasTex, imgTex, IM, JP, MONO, rng } from './tex.js'
@@ -9,26 +9,26 @@ import { buildScope, buildRadio, buildLaptop, buildRetro, print, txt, screw, glo
 const X = R.x
 export function buildProps(M, st, dy, act) {
   buildRadio(M, st, dy, act); buildLaptop(M, st, dy, act); buildScope(M, st, dy, act); buildRetro(M, st, dy, act)
-  // ---- alas potong, kertas, alat kecil
+  // ---- cutting mat, paper, small tools
   {
     const T = .787, mat = canvasTex(1100, 2400, (c, w, h) => { c.fillStyle = '#17594f'; c.fillRect(0, 0, w, h); const r = rng(3); for (let i = 0; i < 5000; i++) { c.fillStyle = `rgba(${r() > .5 ? '190,220,205' : '4,26,24'},${r() * .06})`; c.fillRect(r() * w, r() * h, 1 + r() * 22, 1 + r() * 2) } c.strokeStyle = 'rgba(150,205,185,.34)'; for (let i = 0; i <= 24; i++) { c.lineWidth = i % 5 ? 1.2 : 3; c.beginPath(); c.moveTo(0, 50 + i * 96); c.lineTo(w, 50 + i * 96); if (i < 12) { c.moveTo(22 + i * 96, 0); c.lineTo(22 + i * 96, h) } c.stroke() } c.strokeStyle = 'rgba(225,240,230,.13)'; for (let i = 0; i < 34; i++) { c.lineWidth = .8 + r() * 1.6; const x = r() * w, y = r() * h, a = r() * 6; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * 220 * r(), y + Math.sin(a) * 400 * r()); c.stroke() } })
     box(st, M.rubber, .47, .003, 1.14, 1.075, T + .0012, -2.78, { r: .001 }); plane(st, new THREE.MeshStandardMaterial({ map: mat, roughness: .5 }), .466, 1.136, 1.075, T + .0031, -2.78, { rx: -Math.PI / 2 })
-    // buku catatan dan formulir
+    // notebook and forms
     const nb = group(st, .885, T, -1.63, -Math.PI / 2 + .22); box(nb, M.paper, .148, .006, .104, 0, .0035, 0, { r: .001 }); box(nb, M.black, .152, .0012, .107, 0, .0072, 0, { r: .001 }); print(nb, 90, 34, 0, .0081, -.012, c => { txt(c, '業務日誌', 45, 13, 13); txt(c, 'KANDA / 07', 45, 27, 6) }, { bg: '#cfc7ab', rx: -Math.PI / 2 })
     const form = (x, z, ry, y, sd) => print(group(st, x, T, z, ry), 148, 205, 0, y, 0, c => { const r = rng(sd); txt(c, '無線機 点検記録', 12, 18, 11, { a: 'left' }); txt(c, '神田通信機 / 07', 12, 30, 5.5, { a: 'left' }); c.strokeStyle = '#4a4538'; c.lineWidth = .5; for (let i = 0; i < 11; i++) { c.strokeRect(12, 40 + i * 13, 124, 13); c.beginPath(); c.moveTo(52, 40 + i * 13); c.lineTo(52, 53 + i * 13); c.stroke(); txt(c, ['周波数', '感度', '出力', '電源', '信号', '雑音', '同期', '音量', '温度', '湿度', '備考'][i], 16, 47 + i * 13, 5.6, { a: 'left' }); if (i < 10) txt(c, [(6.7 + r()).toFixed(2) + ' MHz', (r() * 9).toFixed(1) + ' dB', 'OK'][i % 3], 58, 47 + i * 13, 5.4, { a: 'left', w: 500, fill: '#24406a' }) } c.strokeStyle = '#a5301c'; c.lineWidth = .9; c.beginPath(); c.arc(118, 24, 10, 0, 7); c.stroke(); txt(c, '済', 118, 24.5, 10, { fill: '#a5301c' }) }, { bg: '#cdc6ad', rx: -Math.PI / 2, rough: .95 })
     form(1.03, -1.47, -1.9, .0012, 5); form(.92, -3.62, -1.35, .0012, 8)
-    // blok relai, tang, wadah pensil di ujung meja
+    // relay block, pliers, pencil cup at the end of the desk
     for (const [x, z, a] of [[1.2, -3.5, .1], [1.05, -3.62, .25], [1.22, -3.7, -.06]]) { const g = group(st, x, T, z, a); box(g, M.dark, .1, .016, .13, 0, .009, 0, { r: .003 }); box(g, M.black, .084, .006, .112, 0, .019, 0, { r: .002 }); for (let i = 0; i < 6; i++) { cyl(g, M.brass, .0052, .009, -.028 + (i % 2) * .056, .025, -.038 + (i >> 1) * .038, { seg: 6 }); cyl(g, M.black, .0062, .018, -.028 + (i % 2) * .056, .036, -.038 + (i >> 1) * .038, { seg: 18, r2: .0045 }) } }
     { const g = group(st, .905, T + .008, -3.42, .7); for (const s of [-1, 1]) { tube(g, M.rubber, [[s * .003, 0, 0], [s * .017, 0, .026], [s * .02, 0, .062], [s * .014, 0, .098]], .0066, { n: 40, seg: 12 }); const j = box(g, M.steel, .009, .009, .042, s * .0048, 0, -.024, { r: .003 }); j.rotation.y = s * .1 } cyl(g, M.chrome, .0066, .012, 0, 0, 0, { seg: 24 }) }
     const cup = group(st, 1.3, T, -3.36); add(cup, new THREE.LatheGeometry([[0, .003], [.033, .003], [.0345, .006], [.0345, .1], [.032, .1], [.032, .008], [0, .008]].map(a => new THREE.Vector2(...a)), 40), M.black2); for (let i = 0; i < 6; i++) { const a = i * 1.1, p = group(cup, Math.cos(a) * .012, .01, Math.sin(a) * .012); p.rotation.set(Math.sin(a) * .16, 0, -Math.cos(a) * .16); const m = [M.cab, M.black, M.brass, M.red, M.steel, M.black][i], h = .15 + (i % 3) * .012; cyl(p, m, .0035, h, 0, h / 2, 0, { seg: 6 }); cyl(p, i % 2 ? M.steel : M.paper, .0035, .012, 0, h + .006, 0, { seg: 12, r2: .0008 }) }
-    // lampu meja berlengan: kepala panjang, bisa dinyalakan
+    // arm desk lamp: long head, can be switched on
     const L = group(st, 1.27, T, -3.52, -.35); cyl(L, M.black, .062, .012, 0, .006, 0, { seg: 40 }); cyl(L, M.dark, .058, .008, 0, .015, 0, { seg: 40, r2: .05 }); cyl(L, M.black, .011, .05, 0, .035, 0); for (const s of [-1, 1]) tube(L, M.black, [[s * .008, .05, 0], [-.05 + s * .008, .2, .02], [-.1 + s * .008, .345, .04]], .0042, { n: 20 }); cyl(L, M.chrome, .008, .034, 0, .055, 0, { rx: Math.PI / 2 }); cyl(L, M.chrome, .008, .03, -.1, .345, .04, { rx: Math.PI / 2 }); const hd = group(L, -.1, .352, .04, 1.25); box(hd, M.caseGreen, .23, .034, .066, -.08, .006, 0, { r: .012, seg: 4 }); box(hd, M.black, .2, .004, .048, -.08, -.0115, 0, { r: .0015 }); const lm = new THREE.MeshStandardMaterial({ color: 0x33312a, emissive: 0xffd7a0, emissiveIntensity: 0 }), tb = at(dy, hd, -.08, -.0145, 0); cyl(tb, lm, .0055, .18, 0, 0, 0, { rz: Math.PI / 2, cast: false }); act.lampu = { mat: lm, pos: tb.position.clone(), base: [1.2, T + .28, -3.5] }
-    // kabel di belakang laptop
+    // cables behind the laptop
     const c = (m, p, w = .0038) => tube(st, m, p, w, { n: 90, seg: 10 }); c(M.black, [[1.34, .792, -2.75], [1.3, .792, -2.4], [1.34, .792, -2.05], [1.3, .792, -1.85], [1.33, .792, -1.5]], .005); c(M.cableRed, [[1.33, .8, -2.3], [1.28, .792, -2.0], [1.22, .792, -1.78], [1.12, .792, -1.74], [1.1, .795, -1.6]]); c(M.rubber, [[1.3, .8, -1.72], [1.18, .792, -1.7], [1.05, .792, -1.78], [1.0, .792, -1.7], [1.1, .792, -1.62], [1.2, .8, -1.55]])
     const md = group(st, 1.25, T, -1.62, -1.45); box(md, M.black, .15, .034, .1, 0, .018, 0, { r: .005, seg: 3 }); for (let i = 0; i < 8; i++) box(md, M.dark, .09, .0012, .003, -.02, .0352, -.034 + i * .008, { r: 0 }); for (let i = 0; i < 4; i++) box(md, glowMat(...(i === 1 ? [3, 1.4, .2] : [.3, 2.6, .9])), .0045, .003, .002, .03 + i * .01, .02, .0505, { r: 0, cast: false }); print(md, 40, 8, -.035, .02, .0506, x => txt(x, 'ODIE LINK', 20, 4, 5.5, { fill: '#c9c6b6' }))
     { const cp = group(st, 1.28, T, -2.42, -1.35); box(cp, M.caseDark, .2, .05, .15, 0, .026, 0, { r: .006 }); const fp = group(cp, 0, .051, 0); for (const [x, z, r] of [[-.06, -.03, .013], [-.02, -.03, .013], [.02, -.03, .013], [.066, .012, .02]]) { cyl(fp, M.knob, r, .014, x, .008, z, { r2: r * .85, seg: 28 }); box(fp, M.mark, .0012, .0006, r * .7, x, .0154, z - r * .4, { r: 0 }) } for (let i = 0; i < 4; i++) box(fp, M.beige, .014, .005, .02, -.07 + i * .022, .003, .035, { r: .002 }); print(fp, 80, 12, -.03, .0004, .009, x => txt(x, '通信制御器', 40, 6, 8, { fill: '#d8d2bd' }), { rx: -Math.PI / 2 }) }
   }
-  // ---- kopi
+  // ---- coffee
   {
     const g = group(st, .95, .787, -.56, .7); const L = (p, m) => add(g, new THREE.LatheGeometry(p.map(a => new THREE.Vector2(...a)), 96), m)
     L([[0, .0035], [.028, .0035], [.0295, .0005], [.033, .0005], [.036, .005], [.056, .0085], [.077, .0165], [.0792, .0185], [.0786, .0205], [.0755, .0198], [.054, .0118], [.034, .009], [.027, .0098], [.0255, .0088], [0, .0088]], M.ceramic)
@@ -60,7 +60,7 @@ export function buildProps(M, st, dy, act) {
     const tot = pads.reduce((a, p) => a + p[3] * p[3], 0); pads.forEach(([x, y, z, w, h], pi) => { const cnt = pi === pads.length - 1 ? N - n : Math.floor(N * w * w / tot); for (let i = 0; i < cnt; i += 8) { const a = r() * 6.283, q = Math.sqrt(r()) * (.75 + .25 * Math.sin(a * 5 + pi)), cy = y + (1 - q * q) * h * (.4 + r() * .7) - .004, bx = x + Math.cos(a) * q * w, bz = z + Math.sin(a) * q * w; for (let k = 0; k < 8 && n < N; k++) { o.position.set(bx, cy, bz); o.rotation.set((r() - .5) * 2.3 + Math.sin(a) * q * .5, r() * 6.283, (r() - .5) * 2.3 - Math.cos(a) * q * .5); const s = .7 + r() * .7; o.scale.set(s, s, s); o.updateMatrix(); im.setMatrixAt(n, o.matrix); c.setHSL(.27 + r() * .06, .42 + r() * .2, .1 + (1 - q) * .05 + r() * .1); im.setColorAt(n++, c) } } })
     im.castShadow = im.receiveShadow = true; g.add(im)
   }
-  // ---- rak buku dan kaset, dekat pintu
+  // ---- shelf for books and cartridges, near the door
   {
     const g = group(st, .975, 1.1, 0, Math.PI), W = .395, H = .545, D = .152, F = D / 2
     for (const x of [-W / 2, W / 2]) box(g, M.shelf, .012, H + .012, D, x, H / 2, F, { r: .0025 }); for (const y of [0, H]) box(g, M.shelf, W + .012, .012, D, 0, y, F, { r: .0025 }); box(g, M.shelf, W, .009, D - .004, 0, .318, F, { r: .002 }); box(g, M.shelf, .256, .008, D - .006, .064, .157, F, { r: .002 }); box(g, M.shelf, .005, .31, D - .012, -.0595, .16, F, { r: .001 }); box(g, M.cab, W, H, .008, 0, H / 2, .005, { r: 0 })
@@ -68,15 +68,15 @@ export function buildProps(M, st, dy, act) {
     print(g, 54, 26, .1, H + .017, D + .0034, c => txt(c, '07', 27, 14, 21, { w: 700, f: 'Arial' }), { bg: '#cfc8ab' })
     for (let i = 0; i < 8; i++) for (const y of [.045, .47]) box(g, M.black, .0012, .003, .05, W / 2 + .0063, y + i * .0072, F + .02, { r: 0 })
     box(g, M.knobCap, .176, .009, .026, 0, H - .012, D - .028, { r: .002 }); box(g, new THREE.MeshStandardMaterial({ color: 0x222222, emissive: 0xffcf96, emissiveIntensity: 3.2 }), .164, .006, .016, 0, H - .018, D - .028, { r: .002, cast: false })
-    // pagar kuningan di depan kaset atas
+    // brass rail in front of the top cartridges
     for (const s of [-1, 1]) { box(g, M.brass, .009, .036, .0045, s * (W / 2 - .034), .341, D - .016, { r: .001 }); box(g, M.brass, .009, .003, .02, s * (W / 2 - .034), .3245, D - .022, { r: .0008 }) } tube(g, M.brass, [[-W / 2 + .034, .347, D - .014], [0, .347, D - .012], [W / 2 - .034, .347, D - .014]], .0026, { n: 30, seg: 12 })
-    // kabel dengan klem di sisi kanan
+    // clamped cable on the right side
     { const x = W / 2 + .035; tube(g, M.rubber, [[.02, H + .3, .03], [.05, H + .15, .02], [.13, H + .05, .014], [x, H - .03, .014], [x + .006, .3, .014], [x - .004, .1, .014], [x - .03, -.03, .014]], .0075, { n: 110, seg: 14 }); for (const [y, dx] of [[.42, .003], [.14, .001]]) { box(g, M.black, .036, .02, .024, x + dx, y, .013, { r: .004, seg: 3 }); box(g, M.steel, .012, .021, .0246, x + dx - .013, y, .013, { r: .001 }); screw(g, M, x + dx + .011, y, .0256, .003, y * 9) } cyl(g, M.brass, .0105, .03, x - .034, -.043, .014, { rz: -.5, seg: 6 }); box(g, M.caseDark, .06, .075, .04, x - .055, -.09, .02, { r: .005 }) }
-    // kotak alat bersudut bulat di atas rak
+    // round-cornered device box on top of the shelf
     box(g, M.caseDark, .46, .178, .085, .03, .81, .0435, { r: .026, seg: 6 }); box(g, M.caseDark, .426, .146, .006, .03, .81, .0865, { r: .0028, seg: 3 }); for (const [x, y] of [[-.185, .74], [.245, .74], [-.185, .88], [.245, .88]]) screw(g, M, x, y, .0865, .0042, x * 9)
-    // rak buku kecil di atas
+    // small bookshelf on top
     { const y = .98; box(g, M.shelf, .37, .008, .135, 0, y, .07, { r: .002 }); box(g, M.shelf, .37, .024, .005, 0, y + .008, .136, { r: .0015 }); for (const s of [-1, 1]) { box(g, M.shelf, .006, .1, .12, s * .184, y + .045, .062, { r: .002 }); box(g, M.dark, .008, .055, .1, s * .12, y - .03, .052, { r: .001 }) } const r = rng(77), cols = [0x2f5a50, 0x7a6a35, 0x5a3026, 0x56684c, 0x2c3f4c, 0x8a7a55]; let x = -.168; while (x < .15) { const w = .018 + r() * .017, h = .15 + r() * .045, d = .1 + r() * .012, m = M.linen.clone(); m.color.setHex(cols[r() * 6 | 0]).multiplyScalar(1.25); const b = group(g, x + w / 2, y + .005 + h / 2, .062); if (r() > .82) { b.rotation.z = -.1; x += .006 } box(b, m, w, h, d, 0, 0, 0, { r: .0025, seg: 3 }); box(b, M.paper, w - .006, h - .004, d - .006, 0, .003, -.004, { r: 0 }); box(b, r() > .4 ? M.paper : M.brass, w * .8, .018 + r() * .02, .0006, 0, h * .24, d / 2 + .0002, { r: 0 }); x += w + .0012 } }
-    // lima buku di siku samping
+    // five books against the side bracket
     { const px = -.324; box(g, M.shelf, .232, .006, .172, px, .03, .087, { r: .0015 }); box(g, M.shelf, .232, .03, .005, px, .02, .174, { r: .0012 }); box(g, M.shelf, .232, .12, .005, px, .085, .004, { r: .001 }); for (const s of [-1, 1]) { const q = new THREE.Shape(); q.moveTo(0, 0); q.lineTo(.17, 0); q.lineTo(0, -.1); q.closePath(); add(g, new THREE.ExtrudeGeometry(q, { depth: .004, bevelEnabled: false }), M.shelf, px + s * .105 + .002, .028, .002, { ry: -Math.PI / 2 }) } const e = new THREE.Shape(); e.moveTo(0, 0); e.lineTo(.15, 0); e.lineTo(.15, .1); e.bezierCurveTo(.15, .165, .11, .19, .06, .2); e.lineTo(0, .2); e.closePath(); add(g, new THREE.ExtrudeGeometry(e, { depth: .012, bevelEnabled: true, bevelSize: .0015, bevelThickness: .0015, bevelSegments: 2, curveSegments: 20 }), M.wood, px + .108, .0345, .012, { ry: -Math.PI / 2 }) } act.books = []
     BOOKS.forEach((b, i) => {
       const w = .0335, h = .235 - (i % 3) * .008, d = .16, o = group(dy, 0, 0, 0); g.updateMatrixWorld(true); o.applyMatrix4(new THREE.Matrix4().multiplyMatrices(g.matrixWorld, new THREE.Matrix4().makeTranslation(-.42 + i * .0362, .034 + h / 2, .092)))
@@ -84,12 +84,12 @@ export function buildProps(M, st, dy, act) {
       const tx = canvasTex(1536, 220, (c, W, H) => { c.fillStyle = '#d3c9a6'; c.fillRect(34, 16, 150, H - 32); const r = rng(i + 4); c.fillStyle = 'rgba(80,60,30,.13)'; for (let k = 0; k < 90; k++) c.fillRect(34 + r() * 146, 16 + r() * (H - 34), 2 + r() * 5, 2); c.save(); c.translate(109, H / 2); c.rotate(Math.PI / 2); c.fillStyle = '#5c5138'; c.font = `600 30px ${MONO}`; c.textAlign = 'center'; c.fillText('07/0' + (i + 1), 0, 10); c.restore(); c.fillStyle = b.ink; c.font = `800 ${b.title.length > 12 ? 138 : 158}px "Arial Narrow","Roboto Condensed",Arial,sans-serif`; c.textBaseline = 'middle'; c.textAlign = 'left'; c.fillText(b.title, 250, H / 2 + 6, 1190); c.globalCompositeOperation = 'destination-out'; for (let k = 0; k < 260; k++) { c.fillStyle = `rgba(0,0,0,${r() * .5})`; c.fillRect(200 + r() * 1330, r() * H, 1 + r() * 4, 1 + r() * 3) } })
       const sp = new THREE.CylinderGeometry(w / 2 + .0002, w / 2 + .0002, h, 20, 1, true, -Math.PI / 2 + .12, Math.PI - .24), uv = sp.attributes.uv; for (let k = 0; k < uv.count; k++) { const u = uv.getX(k), v = uv.getY(k); uv.setXY(k, 1 - v, u) } add(o, sp, new THREE.MeshStandardMaterial({ map: tx, transparent: true, roughness: .75, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), 0, 0, d / 2 - .004, { cast: false }).scale.z = .425; act.books.push(compact(o))
     })
-    // tujuh kaset
+    // seven cartridges
     act.carts = []; const slot = { emas: [.078, .3855, .07], abu: [-.074, .3855, .07], kotak: [-.1235, .0905, .088], k1: [.0025, .204, .098], k2: [.127, .204, .098], k3: [.0025, .0495, .098], k4: [.127, .0495, .098] }
     CARTS.forEach(c => { const o = makeCart(M, c); g.updateMatrixWorld(true); const s = slot[c.slot]; const m = new THREE.Matrix4().multiplyMatrices(g.matrixWorld, new THREE.Matrix4().makeTranslation(...s)); if (c.slot === 'emas' || c.slot === 'abu') m.multiply(new THREE.Matrix4().makeRotationX(-.1)); compact(o); dy.add(o); o.applyMatrix4(m); act.carts.push(o) })
     act.shelfPos = new THREE.Vector3(1.06, 1.33, -.1)
   }
-  // ---- kaleng, catatan, kartu petunjuk
+  // ---- cans, note, clue cards
   const canM = new THREE.MeshStandardMaterial({ color: 0xc4c7c6, metalness: 1, roughness: .26 })
   const can = (img, stripe) => { const o = new THREE.Group(), im = IM[img], t = canvasTex(1800, 860, (c, w, h) => { c.fillStyle = stripe; c.fillRect(0, 0, w, h); const iw = 860 * im.width / im.height * 1.12; for (const k of [0, 1]) c.drawImage(im, im.width * .03, 0, im.width * .94, im.height * .99, k * 900 + (900 - iw) / 2, -20, iw, 900) }); t.wrapS = THREE.RepeatWrapping
     add(o, new THREE.CylinderGeometry(.0332, .0332, .092, 64, 1, true), new THREE.MeshStandardMaterial({ map: t, metalness: .42, roughness: .27 }), 0, .062, 0); add(o, new THREE.LatheGeometry([[0, .004], [.02, .006], [.0245, .0015], [.0265, .002], [.0322, .0125], [.0332, .0162]].map(a => new THREE.Vector2(...a)), 64), canM); add(o, new THREE.LatheGeometry([[.0332, .1078], [.0325, .1105], [.0278, .1178], [.0276, .1196], [.0268, .1202], [.0262, .119], [.0252, .1152], [.0238, .1148], [.0232, .1164], [0, .1164]].map(a => new THREE.Vector2(...a)), 64), canM)
@@ -99,9 +99,9 @@ export function buildProps(M, st, dy, act) {
   act.cards = {}
   const put = (id, par, txt, no, pos, rot) => { const g = card(txt, { no }); g.position.set(...pos); g.rotation.set(...rot); par.add(g); act.cards[id] = g }
   const D = act.drawers
-  const note = card('LIHAT DI\nBALIK TIRAI', { size: 40 }); note.scale.setScalar(1.7); note.position.set(.03, -.055, -.16); note.rotation.set(-1.45, 0, .2); D[0].g.add(note); act.note = note
-  put('OC', dy, 'O C', 'KARTU 01', [X - .008, 1.64, -2.3], [0, -Math.PI / 2, .06]);
-  put('XI', dy, 'X I', 'KARTU 02', [X - .2, 2.08, -1.95], [0, -Math.PI / 2, 0]); put('VI', D[1].g, 'V I', 'KARTU 03', [-.03, -.06, -.14], [-1.3, 0, -.15]); put('AN', act.fridge.g, 'A N', 'KARTU 04', [.03, .12, .28], [0, Math.PI / 2, 0]); put('07', dy, '0 7', 'KARTU 05', [X - .2, 2.08, -2.95], [0, -Math.PI / 2, 0])
+  const note = card('LOOK BEHIND\nTHE BLIND', { size: 40 }); note.scale.setScalar(1.7); note.position.set(.03, -.055, -.16); note.rotation.set(-1.45, 0, .2); D[0].g.add(note); act.note = note
+  put('OC', dy, 'O C', 'CARD 01', [X - .008, 1.64, -2.3], [0, -Math.PI / 2, .06]);
+  put('XI', dy, 'X I', 'CARD 02', [X - .2, 2.08, -1.95], [0, -Math.PI / 2, 0]); put('VI', D[1].g, 'V I', 'CARD 03', [-.03, -.06, -.14], [-1.3, 0, -.15]); put('AN', act.fridge.g, 'A N', 'CARD 04', [.03, .12, .28], [0, Math.PI / 2, 0]); put('07', dy, '0 7', 'CARD 05', [X - .2, 2.08, -2.95], [0, -Math.PI / 2, 0])
 }
 
 const ART = { star: 'odie', pixel: 'retro', hole: 'inter', sakura: 'sakura', quest: 'quest', sketch: 'sketch', arena: 'arena' }
@@ -122,7 +122,7 @@ export function makeCart(M, c) {
     }
     box(o, M.black, W - .006, H - .006, .002, 0, 0, 0, { r: 0 }); box(o, M.pcb, W - .042, .003, .0022, 0, -b - .0006, 0, { r: 0 }); for (let i = 0; i < 18; i++) box(o, M.brass, .0022, .0032, .0026, -.0298 + i * .0035, -b - .0008, 0, { r: 0, cast: false }); return o
   }
-  // kaset lebar dengan bahu membulat dan dua sekrup
+  // wide cartridge with rounded shoulders and two screws
   const W = .119, H = .084, a = W / 2, b = H / 2
   for (const q of [0, Math.PI]) {
     const f = group(o, 0, 0, 0, q), s = new THREE.Shape(); s.moveTo(-a + .009, -b); s.lineTo(a - .009, -b); s.lineTo(a - .009, -b + .007); s.lineTo(a, -b + .007); s.lineTo(a, b - .007); s.quadraticCurveTo(a, b, a - .007, b); s.lineTo(-a + .007, b); s.quadraticCurveTo(-a, b, -a, b - .007); s.lineTo(-a, -b + .007); s.lineTo(-a + .009, -b + .007); s.closePath()

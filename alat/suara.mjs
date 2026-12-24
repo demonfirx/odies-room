@@ -1,4 +1,4 @@
-// Pastikan suara benar-benar keluar: hujan, radio, kereta
+// Check that sound really comes out: rain, radio, train
 import { chromium } from 'playwright-core'
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=no-user-gesture-required'] }), p = await b.newPage()
 await p.addInitScript(() => { const c = AudioNode.prototype.connect; AudioNode.prototype.connect = function (d, ...r) { if (d instanceof AudioDestinationNode) { const a = this.context.createAnalyser(); a.fftSize = 32768; c.call(this, a); window.__an = a } return c.call(this, d, ...r) } })

@@ -1,4 +1,4 @@
-// Ambil tangkapan layar. Contoh: node alat/foto.mjs awal luar pintu meja
+// Take screenshots. Example: node alat/foto.mjs awal luar pintu meja
 import { chromium } from 'playwright-core'
 const [tag, ...vs] = process.argv.slice(2).filter(a => a !== '-'), dir = process.env.OUT || 'alat/foto', url = process.env.URL || 'http://127.0.0.1:5707/'
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio'] }), p = await b.newPage({ viewport: { width: +(process.env.W || 1280), height: +(process.env.H || 720) } })

@@ -1,4 +1,4 @@
-// Berapa lama tiap program gambar disiapkan
+// How long each shader takes to prepare
 import { chromium } from 'playwright-core'
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio'] }), p = await b.newPage({ viewport: { width: 1280, height: 720 } })
 await p.goto('http://127.0.0.1:5707/?diam&v=pintu&q=' + (process.env.Q || 1)); await p.waitForFunction(() => window.__room?.tm.length > 6, null, { timeout: 40000 })

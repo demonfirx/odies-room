@@ -2,7 +2,7 @@ import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js'
 
-// koordinat tekstur dalam meter, supaya ukuran butiran sama di semua benda
+// texture coordinates in meters, so grain size is the same on every object
 export function metreUV(g, off = 0) {
   if (g.index) g = g.toNonIndexed()
   const p = g.attributes.position, uv = new Float32Array(p.count * 2), a = new THREE.Vector3(), b = new THREE.Vector3(), c = new THREE.Vector3()
@@ -47,7 +47,7 @@ export function surface(nu, nv, f) {
   g.computeVertexNormals(); return g
 }
 
-// gabungkan benda diam yang bahannya sama
+// merge still objects that share a material
 export function mergeStatic(root, dest) {
   root.updateMatrixWorld(true); const by = new Map()
   root.traverse(o => {
@@ -64,12 +64,12 @@ export function mergeStatic(root, dest) {
   root.removeFromParent()
 }
 
-// satukan isi satu benda bergerak supaya kartu grafis bekerja lebih ringan
+// merge the parts of one moving object to lighten the GPU's work
 export function compact(g) {
   g.updateWorldMatrix(true, true); const inv = g.matrixWorld.clone().invert(), tmp = new THREE.Group(), keep = []; g.traverse(o => { if (o.isInstancedMesh || o.isLight || Array.isArray(o.material)) keep.push(o) }); keep.forEach(o => tmp.attach(o))
   const hold = new THREE.Group(); hold.applyMatrix4(inv); while (g.children.length) hold.add(g.children[0]); hold.children.forEach(c => { c.matrixAutoUpdate && c.updateMatrix() })
-  // posisi dihitung dari kerangka benda itu sendiri
+  // positions are relative to the object's own frame
   hold.matrix.identity(); hold.position.set(0, 0, 0); hold.quaternion.identity(); hold.scale.set(1, 1, 1); mergeStatic(hold, g); keep.forEach(o => g.attach(o)); return g
 }
-// ukuran kamar dalam meter
+// room size in meters
 export const R = { x: 1.4, z: -4.4, h: 2.45 }

@@ -1,4 +1,4 @@
-// Semua tekstur dibuat dari kode, tidak ada berkas gambar dari situs lain.
+// Textures made with code, plus the material images made for this site.
 import * as THREE from 'three'
 
 export function rng(seed) {
@@ -6,7 +6,7 @@ export function rng(seed) {
   return () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296 }
 }
 
-// noise yang bisa diulang tanpa sambungan
+// noise that repeats without seams
 export function noiseField(size, cells, seed) {
   const r = rng(seed), g = new Float32Array(cells * cells).map(() => r())
   const out = new Float32Array(size * size)
@@ -49,7 +49,7 @@ const mat = (m, o) => new THREE.MeshStandardMaterial({ roughness: 1, metalness: 
 
 const nA = fbm(S, 4, 6, 11), nB = fbm(S, 8, 5, 47), nC = noiseField(S, 256, 5), nD = fbm(S, 3, 4, 91), nE = noiseField(S, 128, 71)
 
-// cat di atas logam, dengan bagian terkelupas dan goresan
+// paint on metal, with chips and scratches
 function paint(base, under, wear, rough, seed, metal = 0) {
   const c = hex(base), u = hex(under), r = rng(seed), scr = new Float32Array(S * S)
   for (let k = 0; k < 90; k++) { let x = r() * S, y = r() * S; const a = r() * 6.28, l = 10 + r() * 70; for (let q = 0; q < l; q++) { scr[((y | 0) & 511) * S + ((x | 0) & 511)] = .5 + r() * .5; x += Math.cos(a); y += Math.sin(a) } }
@@ -63,7 +63,7 @@ function paint(base, under, wear, rough, seed, metal = 0) {
   })
 }
 
-// gambar bahan dan label, dibuat untuk situs ini
+// material and label images, made for this site
 export const IM = {}
 export async function loadImages(base, step) {
   const N = ['quilt', 'paint', 'tatami', 'wall', 'sheet', 'steel', 'black', 'wood', 'linen', 'teh', 'natsu', 'kola', 'danau', 'odie', 'retro', 'inter', 'sakura', 'quest', 'sketch', 'arena']; let k = 0
@@ -71,13 +71,13 @@ export async function loadImages(base, step) {
 }
 export function imgTex(img, o = {}) { const t = new THREE.Texture(img); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; t.needsUpdate = true; return Object.assign(t, o) }
 const pics = {}
-// foto bahan: ukuran satu petak dalam meter, warna pengali, tepi aus
+// material image: tile size in meters, tint, worn edges
 function photo(n, size, o = {}) {
   if (!pics[n]) { const a = document.createElement('canvas'); a.width = a.height = 1024; const g = a.getContext('2d'); g.filter = 'grayscale(1) contrast(1.6)'; g.drawImage(IM[n], 0, 0, 1024, 1024); pics[n] = a }
   const map = imgTex(IM[n]), bump = new THREE.CanvasTexture(pics[n]); bump.anisotropy = 8; for (const t of [map, bump]) { t.wrapS = t.wrapT = THREE.MirroredRepeatWrapping; t.repeat.set(1 / size, 1 / size) } if (o.turn) for (const t of [map, bump]) t.rotation = Math.PI / 2
   const { wear, turn, tint, k = 1, ...p } = o; const m = new THREE.MeshStandardMaterial({ map, bumpMap: bump, bumpScale: 1, roughness: .55, metalness: 0, ...p }); if (tint) m.color.set(tint).multiplyScalar(k); if (wear !== undefined) worn(m, wear); return m
 }
-// cat menipis di tepi benda dan sedikit noda di permukaan
+// paint wears thin at the edges, with a few stains
 export function worn(m, col, amt = 1) {
   const c = new THREE.Color(col); m.onBeforeCompile = s => { s.uniforms.wc = { value: c }; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute float wear;varying float vW;varying vec3 vP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW=wear;vP=(modelMatrix*vec4(position,1.)).xyz;')
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying float vW;varying vec3 vP;uniform vec3 wc;float wh(vec3 p){return fract(sin(dot(p,vec3(12.98,78.23,37.72)))*43758.5);}float wn(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(mix(wh(i),wh(i+vec3(1,0,0)),f.x),mix(wh(i+vec3(0,1,0)),wh(i+vec3(1,1,0)),f.x),f.y),mix(mix(wh(i+vec3(0,0,1)),wh(i+vec3(1,0,1)),f.x),mix(wh(i+vec3(0,1,1)),wh(i+vec3(1,1,1)),f.x),f.y),f.z);}float gW=0.;`)
@@ -126,7 +126,7 @@ export function makeMaterials() {
   M.plasticGrey = mat(paint(0x9c9ea3, 0x86888c, .2, .5, 61), { bumpScale: .3 })
   M.gold = new THREE.MeshStandardMaterial({ color: 0xe9b93a, metalness: .9, roughness: .3, bumpMap: M.plasticGrey.bumpMap, bumpScale: .3 })
   M.paper = new THREE.MeshStandardMaterial({ color: 0xd9ceb0, roughness: .9 })
-  // bahan dari foto, menggantikan yang dibuat kode
+  // materials from images, replacing the ones made with code
   const P = photo, bare = 0xa9a597
   M.wall = P('wall', .9, { tint: 0xc6c8b8, roughness: .78, bumpScale: 1.6, wear: 0x5b5346 }); M.panel = P('wall', .8, { tint: 0xb5aa93, roughness: .62, wear: 0x4b3d2f }); M.green = P('paint', .55, { tint: 0x91a58f, roughness: .48, metalness: .12, wear: 0x9a917c }); M.paleGreen = P('paint', .6, { tint: 0xb9c2ae, roughness: .5, metalness: .1, wear: 0x7d7260 }); M.shelf = P('paint', .5, { tint: 0xb3b99c, roughness: .5, wear: 0x6e5d47 })
   M.white = P('paint', .7, { tint: 0xcfd1c6, roughness: .6, metalness: .1, wear: 0x7b7466 }); M.grey = P('paint', .5, { tint: 0x5d6763, roughness: .46, metalness: .3, wear: bare }); M.dark = P('black', .6, { tint: 0x8b8a85, roughness: .5, metalness: .4, wear: 0x8d877a }); M.cab = P('wood', .7, { tint: 0xc9a58c, roughness: .46, wear: 0x7e5a3e }); M.cream = P('paint', .4, { tint: 0xd6cba8, roughness: .5, wear: 0x8d7f63 }); M.red = P('wood', 1.3, { tint: 0xe0503c, roughness: .4, turn: 1, wear: 0x3a1d15 })
@@ -139,12 +139,12 @@ export function makeMaterials() {
   M.gold = P('steel', .16, { tint: 0xffcf45, roughness: .34, metalness: .55, bumpScale: .35, emissive: 0x5a3a00, emissiveIntensity: .35 })
   M.pipeBlack = P('black', .4, { tint: 0x6d6964, roughness: .34, metalness: .5 }); M.cabGreen = P('paint', .5, { tint: 0x7d9384, roughness: .46, metalness: .12, wear: 0x8a7258 }); M.fridge = P('paint', .8, { tint: 0xf1f3e8, roughness: .36 }); M.beige.color.set(0xe8d3a2)
   M.lens = new THREE.MeshPhysicalMaterial({ color: 0x000000, transparent: true, opacity: .1, roughness: .05, clearcoat: 1, clearcoatRoughness: .04, depthWrite: false })
-  // kaca layar hanya memantulkan ruangan, tanpa titik silau lampu
+  // screen glass only reflects the room, without lamp glare
   M.lens.onBeforeCompile = s => { s.fragmentShader = s.fragmentShader.replace('#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.directSpecular*=0.;reflectedLight.directDiffuse*=0.;clearcoatSpecularDirect*=0.;') }; M.lens.customProgramCacheKey = () => 'kaca'
   return M
 }
 
-// kanvas bantu untuk label, layar, dan tulisan
+// helper canvas for labels, screens and text
 export function canvasTex(w, h, draw, o = {}) {
   const c = document.createElement('canvas'); c.width = w; c.height = h
   const g = c.getContext('2d', o.soft ? { willReadFrequently: true } : undefined); delete o.soft; draw(g, w, h)

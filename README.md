@@ -1,33 +1,32 @@
 # Odie's Room
 
-Kamar 3D kecil di Tokyo, di samping rel kereta. Isinya pekerjaan saya: IT, proyek, desain, HR, dan video.
+A small 3D room in Tokyo, right beside the train tracks. It holds my work: IT, projects, design, HR and video.
 
-**Buka situsnya: https://demonfirx.github.io/odies-room/**
+**Visit: https://demonfirx.github.io/odies-room/**
 
-Halaman CV tanpa 3D: https://demonfirx.github.io/odies-room/cv/
+The CV page, without 3D: https://demonfirx.github.io/odies-room/cv/
 
-## Yang bisa dicoba
+## Things to try
 
-- Ketuk pintu merah, lalu masuk.
-- Ambil buku di rak dan buka halamannya.
-- Putar kenop osiloskop dan radio. Radionya punya tiga stasiun.
-- Buka laptop untuk melihat proyek.
-- Cari lima kartu petunjuk untuk menemukan kata sandi.
-- Tekan **Foto 8K** untuk menyimpan foto 7680 x 4320.
+- Knock on the red door and step in.
+- Take a book from the shelf and turn its pages.
+- Turn the knobs on the oscilloscope and the radio. The radio has three stations.
+- Open the laptop to see the projects.
+- Find the five hidden cards and work out the password.
 
-Pekerjaan klien ditulis tanpa nama klien, dan gambarnya memakai data contoh.
+Client work is described without client names, and its pictures use sample data.
 
-## Menjalankan di komputer sendiri
+## Run it on your own computer
 
 ```
 npm install
 npm run dev
 ```
 
-Lalu buka http://127.0.0.1:5707/
+Then open http://127.0.0.1:5707/
 
-Uji otomatis memakai Google Chrome: `node alat/uji.mjs`
+Automated tests use Google Chrome: `node alat/uji.mjs`
 
-## Kredit
+## Credits
 
-Terinspirasi dari [Room 07 karya Meng To](https://mengto.com/). Model dan suaranya dibuat baru dengan kode. Gambar bahannya dibuat dengan ChatGPT. Gerak membuka halaman buku memakai skill `build-readable-3d-books` dari [MengTo/Skills](https://github.com/MengTo/Skills) (lisensi MIT). Dibuat dengan [Three.js](https://threejs.org/).
+Inspired by [Room 07 by Meng To](https://mengto.com/). The models and sounds were made new, with code. The material images were made with ChatGPT. The page turning motion uses the `build-readable-3d-books` skill from [MengTo/Skills](https://github.com/MengTo/Skills) (MIT license). Built with [Three.js](https://threejs.org/).

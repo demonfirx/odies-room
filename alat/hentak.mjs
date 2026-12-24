@@ -1,4 +1,4 @@
-// Cari penyebab hentakan: matikan satu hal, lihat waktu gambar terburuk
+// Find the cause of stutter: turn one thing off, read the worst frame time
 import { chromium } from 'playwright-core'
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio'] }), p = await b.newPage({ viewport: { width: 1920, height: 1080 } })
 await p.goto('http://127.0.0.1:5708/?v=pintu&q=1'); await p.waitForFunction(() => window.__room && document.querySelector('#load').classList.contains('off'), null, { timeout: 60000 }); await p.waitForTimeout(1500)

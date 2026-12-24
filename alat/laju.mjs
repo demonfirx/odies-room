@@ -1,4 +1,4 @@
-// Ukur kelancaran di 1920x1080. URL=... node alat/laju.mjs
+// Measure smoothness at 1920x1080. URL=... node alat/laju.mjs
 import { chromium } from 'playwright-core'
 const b = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=d3d11', '--enable-gpu', '--ignore-gpu-blocklist', '--mute-audio', '--autoplay-policy=no-user-gesture-required'] }), p = await b.newPage({ viewport: { width: 1920, height: 1080 } }); p.on('console', m => m.type() === 'error' && console.log(m.text())); p.on('pageerror', e => console.log('GALAT', e.message))
 await p.goto((process.env.URL || 'http://127.0.0.1:5708/') + '?v=pintu'); await p.waitForFunction(() => window.__room && document.querySelector('#load').classList.contains('off'), null, { timeout: 60000 })
